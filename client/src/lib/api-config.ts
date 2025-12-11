@@ -9,12 +9,133 @@ export const API_ENDPOINTS = {
     user: `${API_BASE_URL}/auth/me/`,
     userUpdate: `${API_BASE_URL}/auth/update/`,
   },
-  consultations: {
-    list: `${API_BASE_URL}/consultations/`,
-    create: `${API_BASE_URL}/consultations/create`,
-    detail: (id: number) => `${API_BASE_URL}/consultations/${id}`,
-    updateStatus: (id: number) => `${API_BASE_URL}/consultations/${id}/status`,
+
+  adminDoctor: {
+    consultations: {
+      list: `${API_BASE_URL}/consultations/`,
+      create: `${API_BASE_URL}/consultations/create`,
+      detail: (id: number) => `${API_BASE_URL}/consultations/${id}`,
+      updateStatus: (id: number) => `${API_BASE_URL}/consultations/${id}/status`,
+    },
+    fitness: {
+      plans: `${API_BASE_URL}/fitness/plans`,
+      planDetail: (id: number) => `${API_BASE_URL}/fitness/plans/${id}`,
+      workoutLogs: `${API_BASE_URL}/fitness/workout-logs`,
+      workoutLogsList: `${API_BASE_URL}/fitness/workout-logs/list`,
+      exerciseCreate: `${API_BASE_URL}/fitness/exercise/create`,
+    },
+    habits: {
+      habitTemplates: `${API_BASE_URL}/habits/habit-templates/`,
+      habits: `${API_BASE_URL}/habits/habits/`,
+      habitLogs: `${API_BASE_URL}/habits/habit-logs/`,
+    },
+    health: {
+      vitalTypes: `${API_BASE_URL}/health/vital-types/`,
+      vitalLogs: `${API_BASE_URL}/health/vital-logs/`,
+    },
+    meditation: {
+      plans: `${API_BASE_URL}/meditation/plans/`,
+      sessionCreate: `${API_BASE_URL}/meditation/sessions/`,
+      sessionList: `${API_BASE_URL}/meditation/sessions/list/`,
+    },
+    metrics: {
+      metricsList: `${API_BASE_URL}/metrics/list/`,
+      metricsLog: `${API_BASE_URL}/metrics/log/`,
+    },
+    notifications: {
+      list: `${API_BASE_URL}/notifications/list/`,
+      send: `${API_BASE_URL}/notifications/send/`,
+    },
+    nutrition: {
+      meals: `${API_BASE_URL}/nutrition/meals/`,
+      mealDetail: (id: number) => `${API_BASE_URL}/nutrition/meals/${id}/`,
+      mealCreate: `${API_BASE_URL}/nutrition/meals/`,
+      mealLogs: `${API_BASE_URL}/nutrition/meal-logs/`,
+      mealLogsList: `${API_BASE_URL}/nutrition/meal-logs/list/`,
+      calorieEntry: `${API_BASE_URL}/nutrition/calorie-entry/`,
+      addFoodToMealPlan: (pk: number) => `${API_BASE_URL}/nutrition/mealplan/${pk}/add-food/`,
+    },
+    patients: {
+      me: `${API_BASE_URL}/patients/me`,
+      config: `${API_BASE_URL}/patients/me/config`,
+      details: `${API_BASE_URL}/patients/me/details`,
+      vitals: `${API_BASE_URL}/patients/me/vitals`,
+      templates: `${API_BASE_URL}/patients/templates`,
+    },
+    resources: {
+      list: `${API_BASE_URL}/resources/list/`,
+      create: `${API_BASE_URL}/resources/create/`,
+    },
   },
+
+  patients: {
+  me: `${API_BASE_URL}/patients/me`,
+  templates: `${API_BASE_URL}/patients/templates`,
+  config: `${API_BASE_URL}/patients/me/config`,
+  vitals: `${API_BASE_URL}/patients/me/vitals`,
+  },
+  consultations: {
+  list: `${API_BASE_URL}/consultations/`,
+  create: `${API_BASE_URL}/consultations/create`,
+  detail: (id: number) => `${API_BASE_URL}/consultations/${id}`,
+  updateStatus: (id: number) => `${API_BASE_URL}/consultations/${id}/status`,
+  },
+
+  nutrition: {
+  // Matches Django nutrition app urls.py under /api/nutrition/
+  meals: `${API_BASE_URL}/nutrition/meals/`,
+  mealDetail: (id: number) => `${API_BASE_URL}/nutrition/meals/${id}/`,
+  mealLogs: `${API_BASE_URL}/nutrition/meal-logs/`,
+  mealLogsList: `${API_BASE_URL}/nutrition/meal-logs/list/`, 
+  calorieEntry: `${API_BASE_URL}/nutrition/calorie-entry/`,
+  addFoodToMealPlan: (pk: number) => `${API_BASE_URL}/nutrition/mealplan/${pk}/add-food/`,
+  },
+
+  fitness: {
+  plans: `${API_BASE_URL}/fitness/plans`,
+  planDetail: (id: number) => `${API_BASE_URL}/fitness/plans/${id}`,
+  workoutLogs: `${API_BASE_URL}/fitness/workout-logs`,
+  workoutLogsList: `${API_BASE_URL}/fitness/workout-logs/list`,
+  exerciseCreate: `${API_BASE_URL}/fitness/exercise/create`,
+  },
+  
+  health: {
+  vitalTypes: `${API_BASE_URL}/health/vital-types/`,
+  // Patient vitals endpoint (per backend: /api/patients/me/vitals)
+  vitalLogs: `${API_BASE_URL}/patients/me/vitals`,
+  // Metrics app endpoints (Django metrics/urls.py -> log/, list/)
+  metricsLog: `${API_BASE_URL}/metrics/log/`,
+  metricsList: `${API_BASE_URL}/metrics/list/`,
+  },
+  
+  habits: {
+  habitTemplates: `${API_BASE_URL}/habits/habit-templates/`,
+  habits: `${API_BASE_URL}/habits/habits/`,
+  habitLogs: `${API_BASE_URL}/habits/habit-logs/`,
+  },
+
+  meditation: {
+  plans: `${API_BASE_URL}/meditation/plans`,
+  sessionCreate: `${API_BASE_URL}/meditation/sessions`,
+  sessionList: `${API_BASE_URL}/meditation/sessions/list`,
+  },
+
+  resources: {
+  create: `${API_BASE_URL}/resources/create/`,
+  list: `${API_BASE_URL}/resources/list/`,
+  },
+  
+  community: {
+  createPost: `${API_BASE_URL}/community/post/create/`,
+  createComment: (postId: number) => `${API_BASE_URL}/community/post/${postId}/comment/`,
+  },
+  
+  admin: {
+  userList: `${API_BASE_URL}/admin/users/`,
+  deleteUser: (userId: number) => `${API_BASE_URL}/admin/users/${userId}/delete/`,
+}
+    
+
 };
 
 // Auth API Service

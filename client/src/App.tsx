@@ -20,6 +20,7 @@ import PatientMeditation from "@/pages/patient/Meditation";
 import PatientResources from "@/pages/patient/Resources";
 import PatientCommunity from "@/pages/patient/Community";
 import PatientProfile from "@/pages/patient/Profile";
+import DoctorDashboard from "@/pages/doctor/Dashboard";
 import NotFound from "@/pages/not-found";
 
 function AuthenticatedRouter() {
@@ -94,6 +95,12 @@ function AuthenticatedRouter() {
       <Route path="/dashboard/profile">
         <ProtectedRoute>
           <PatientProfile />
+        </ProtectedRoute>
+      </Route>
+
+      <Route path="/doctor">
+        <ProtectedRoute allowedRoles={['Doctor', 'Admin']}>
+          <DoctorDashboard />
         </ProtectedRoute>
       </Route>
 

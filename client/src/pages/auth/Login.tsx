@@ -10,6 +10,7 @@ import { useToast } from '@/hooks/use-toast';
 export default function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [role, setRole] = useState<'patient' | 'doctor'>('patient');
   const [isLoading, setIsLoading] = useState(false);
   const { login } = useAuth();
   const [, setLocation] = useLocation();
@@ -21,11 +22,11 @@ export default function Login() {
 
     try {
       await login(email, password);
+      setLocation(role === 'doctor' ? '/doctor' : '/dashboard/home');
       toast({
         title: 'Success',
         description: 'You have successfully logged in',
       });
-      setLocation('/dashboard/home');
     } catch (error: any) {
       toast({
         title: 'Error',
@@ -48,6 +49,33 @@ export default function Login() {
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4">
+            <div className="space-y-2">
+              <Label>Login as</Label>
+              <div className="flex gap-3">
+                <label className="flex items-center gap-2 text-sm">
+                  <input
+                    type="radio"
+                    name="role"
+                    value="patient"
+                    checked={role === 'patient'}
+                    onChange={() => setRole('patient')}
+                    disabled={isLoading}
+                  />
+                  Patient
+                </label>
+                <label className="flex items-center gap-2 text-sm">
+                  <input
+                    type="radio"
+                    name="role"
+                    value="doctor"
+                    checked={role === 'doctor'}
+                    onChange={() => setRole('doctor')}
+                    disabled={isLoading}
+                  />
+                  Doctor
+                </label>
+              </div>
+            </div>
             <div className="space-y-2">
               <Label htmlFor="email">Email</Label>
               <Input

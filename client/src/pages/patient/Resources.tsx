@@ -42,8 +42,9 @@ export default function ResourcesPage() {
   };
 
   const filteredResources = resources.filter((resource) => {
+    const previewText = resource.content_preview || '';
     const matchesSearch = resource.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      resource.content_preview.toLowerCase().includes(searchQuery.toLowerCase());
+      previewText.toLowerCase().includes(searchQuery.toLowerCase());
     const matchesCategory = filterCategory === 'All' || resource.category === filterCategory;
     const matchesCondition = filterCondition === 'All' || resource.condition === filterCondition;
     return matchesSearch && matchesCategory && matchesCondition;

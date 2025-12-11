@@ -27,8 +27,14 @@ export const useConsultations = () => {
 
     try {
       const data = await consultationAPI.getAll(token);
-      // Ensure data is always an array
-      setConsultations(Array.isArray(data) ? data : []);
+      const safeData = Array.isArray(data)
+        ? data
+        : Array.isArray((data as any)?.data)
+          ? (data as any).data
+          : Array.isArray((data as any)?.results)
+            ? (data as any).results
+            : [];
+      setConsultations(safeData);
     } catch (err) {
       const errorMessage = err instanceof Error ? err.message : 'Failed to fetch consultations';
       setError(errorMessage);

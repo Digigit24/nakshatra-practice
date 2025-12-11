@@ -162,7 +162,7 @@ export interface YogaSession {
   title: string;
   description: string;
   duration_mins: number;
-  difficulty: 'Easy' | 'Medium' | 'Hard';
+  difficulty: 'Easy' | 'Medium' | 'Hard' | string;
   condition: string;
   video_url: string;
   thumbnail: string;
@@ -175,7 +175,7 @@ export interface Workout {
   title: string;
   description: string;
   duration_mins: number;
-  difficulty: 'Easy' | 'Medium' | 'Hard';
+  difficulty: 'Easy' | 'Medium' | 'Hard' | string;
   condition: string;
   video_url: string;
   thumbnail: string;
@@ -355,7 +355,7 @@ export interface Resource {
   title: string;
   category: string;
   condition: string;
-  content_preview: string;
+  content_preview?: string;
   thumbnail: string;
   read_time_mins: number;
   created_at: string;
