@@ -41,35 +41,62 @@ export const useMeditation = () => {
     }
   }, [apiRequest, ensureToken]);
 
-  const fetchSessions = useCallback(async () => {
-    if (!ensureToken()) return [];
+  const fetchSessions = useCallback(
+    async (patientId?: string | number) => {
+      if (!ensureToken()) return [];
 
-    setIsLoading(true);
-    setError(null);
+      setIsLoading(true);
+      setError(null);
 
-    try {
-      const data = await apiRequest(API_ENDPOINTS.meditation.sessionList);
-      const safeData = Array.isArray(data)
-        ? data
-        : (data as any)?.data && Array.isArray((data as any).data)
-          ? (data as any).data
-          : (data as any)?.results && Array.isArray((data as any).results)
-            ? (data as any).results
-            : (data as any)?.sessions && Array.isArray((data as any).sessions)
-              ? (data as any).sessions
-              : [];
-      setSessions(safeData);
-      return safeData;
-    } catch (err) {
-      const message = err instanceof Error ? err.message : 'Failed to fetch meditation sessions';
-      setError(message);
-      console.error('Error fetching meditation sessions:', err);
-      setSessions([]);
-      return [];
-    } finally {
-      setIsLoading(false);
-    }
-  }, [apiRequest, ensureToken]);
+      try {
+        const url = patientId
+          ? `${API_ENDPOINTS.meditation.sessionList}?patient=${encodeURIComponent(
+              patientId
+            )}`
+          : API_ENDPOINTS.meditation.sessionList;
+        const data = await apiRequest(url);
+        const payload = (data as any)?.data ?? data;
+        const candidates = [
+          payload,
+          (payload as any)?.results,
+          (payload as any)?.sessions,
+          (payload as any)?.items,
+          (payload as any)?.data,
+        ];
+        const firstArray =
+          candidates.find((c) => Array.isArray(c)) ||
+          Object.values(payload || {}).find((v) => Array.isArray(v));
+        const safeData = Array.isArray(firstArray)
+          ? firstArray
+          : Array.isArray(payload)
+            ? payload
+            : [];
+        const filtered = patientId
+          ? safeData.filter(
+              (s: any) =>
+                String(
+                  s.patient ??
+                    s.patient_id ??
+                    s.user ??
+                    s.user_id ??
+                    ''
+                ) === String(patientId)
+            )
+          : safeData;
+        setSessions(filtered);
+        return filtered;
+      } catch (err) {
+        const message = err instanceof Error ? err.message : 'Failed to fetch meditation sessions';
+        setError(message);
+        console.error('Error fetching meditation sessions:', err);
+        setSessions([]);
+        return [];
+      } finally {
+        setIsLoading(false);
+      }
+    },
+    [apiRequest, ensureToken]
+  );
 
   const createSession = useCallback(
     async (payload: any) => {

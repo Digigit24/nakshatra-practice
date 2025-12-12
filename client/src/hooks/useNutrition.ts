@@ -71,15 +71,25 @@ export const useNutrition = () => {
 
     try {
       const data = await apiRequest(API_ENDPOINTS.nutrition.mealLogsList);
-      const safeData = Array.isArray(data)
-        ? data
-        : Array.isArray((data as any)?.data)
-          ? (data as any).data
-          : Array.isArray((data as any)?.results)
-            ? (data as any).results
-            : Array.isArray((data as any)?.logs)
-              ? (data as any).logs
-              : [];
+      // normalize various shapes from backend
+      const payload = (data as any)?.data ?? data;
+      const candidates = [
+        payload,
+        (payload as any)?.results,
+        (payload as any)?.logs,
+        (payload as any)?.items,
+        (payload as any)?.data,
+        (payload as any)?.mealLogs,
+        (payload as any)?.meal_logs,
+      ];
+      const firstArray =
+        candidates.find((c) => Array.isArray(c)) ||
+        Object.values(payload || {}).find((v) => Array.isArray(v));
+      const safeData = Array.isArray(firstArray)
+        ? firstArray
+        : Array.isArray(payload)
+          ? payload
+          : [];
       setMealLogs(safeData);
       return safeData;
     } catch (err) {

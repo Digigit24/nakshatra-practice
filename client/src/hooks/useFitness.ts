@@ -71,13 +71,24 @@ export const useFitness = () => {
 
     try {
       const data = await apiRequest(API_ENDPOINTS.fitness.workoutLogsList);
-      const safeData = Array.isArray(data)
-        ? data
-        : Array.isArray((data as any)?.data)
-          ? (data as any).data
-          : Array.isArray((data as any)?.results)
-            ? (data as any).results
-            : [];
+      const payload = (data as any)?.data ?? data;
+      const candidates = [
+        payload,
+        (payload as any)?.results,
+        (payload as any)?.logs,
+        (payload as any)?.items,
+        (payload as any)?.workout_logs,
+        (payload as any)?.workoutLogs,
+        (payload as any)?.data,
+      ];
+      const firstArray =
+        candidates.find((c) => Array.isArray(c)) ||
+        Object.values(payload || {}).find((v) => Array.isArray(v));
+      const safeData = Array.isArray(firstArray)
+        ? firstArray
+        : Array.isArray(payload)
+          ? payload
+          : [];
       setWorkoutLogs(safeData);
       return safeData;
     } catch (err) {

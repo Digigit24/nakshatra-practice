@@ -1,22 +1,21 @@
+import { useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { VitalCard } from '@/components/patient/VitalCard';
-import { Activity, RefreshCw, TrendingUp, Heart } from 'lucide-react';
-import { mockVitals, mockWeightTrend } from '@/lib/mockData';
-import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
+import { Activity, RefreshCw, Heart } from 'lucide-react';
+import { usePatients } from '@/hooks/usePatients';
+import { formatDate } from '@/lib/mockData';
 
 export default function PatientVitals() {
-  // todo: remove mock functionality - replace with API call
+  const { vitals, fetchVitals, isLoading, error } = usePatients();
 
   const handleUpdateVitals = () => {
     console.log('Update vitals clicked');
     // todo: remove mock functionality - navigate to vitals input or open modal
   };
 
-  const chartData = mockWeightTrend.map(item => ({
-    ...item,
-    date: item.date.slice(5) // Format as MM-DD
-  }));
+  useEffect(() => {
+    fetchVitals();
+  }, [fetchVitals]);
 
   return (
     <div className="flex-1 space-y-6 p-4 md:p-8 pb-24 md:pb-8 animate-fade-in">
@@ -50,94 +49,55 @@ export default function PatientVitals() {
 
       {/* Vital Cards Grid */}
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <VitalCard title="Weight" vital={mockVitals.weight} />
-        <VitalCard title="Blood Sugar" vital={mockVitals.bloodSugar} />
-        <VitalCard title="Hormone Level" vital={mockVitals.hormoneLevel} />
-        <VitalCard title="Energy Score" vital={mockVitals.energyScore} />
-        <VitalCard title="Sleep Hours" vital={mockVitals.sleepHours} />
-      </div>
-
-      {/* Weight Trend Chart */}
-      <Card className="border-2 hover:shadow-xl transition-all" data-testid="card-weight-trend">
-        <CardHeader className="pb-4">
+      <Card className="border-2 hover:shadow-xl transition-all">
+        <CardHeader className="pb-2">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="p-2 bg-primary/10 rounded-lg">
-                <TrendingUp className="h-5 w-5 text-primary" />
-              </div>
-              <div>
-                <CardTitle className="text-xl">Weight Trend</CardTitle>
-                <CardDescription className="mt-1">Last 30 days progress tracking</CardDescription>
-              </div>
-            </div>
+            <CardTitle className="text-xl">Recent Vitals</CardTitle>
             <div className="hidden sm:flex items-center gap-2 px-3 py-2 bg-primary/5 rounded-lg border border-primary/20">
               <Activity className="h-4 w-4 text-primary" />
-              <span className="text-sm font-medium">Active Tracking</span>
+              <span className="text-sm font-medium">Live data</span>
             </div>
           </div>
+          <CardDescription>Latest readings from your records</CardDescription>
         </CardHeader>
-        <CardContent>
-          <div className="h-80 w-full bg-gradient-to-br from-muted/30 to-muted/10 rounded-xl p-4 border-2">
-            <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={chartData}>
-                <defs>
-                  <linearGradient id="lineGradient" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stopColor="hsl(var(--primary))" />
-                    <stop offset="100%" stopColor="hsl(var(--secondary))" />
-                  </linearGradient>
-                </defs>
-                <CartesianGrid strokeDasharray="3 3" className="stroke-muted" opacity={0.3} />
-                <XAxis
-                  dataKey="date"
-                  tick={{ fontSize: 12 }}
-                  tickLine={false}
-                  axisLine={false}
-                  className="text-muted-foreground"
-                />
-                <YAxis
-                  domain={['dataMin - 1', 'dataMax + 1']}
-                  tick={{ fontSize: 12 }}
-                  tickLine={false}
-                  axisLine={false}
-                  className="text-muted-foreground"
-                />
-                <Tooltip
-                  contentStyle={{
-                    backgroundColor: 'hsl(var(--card))',
-                    border: '2px solid hsl(var(--primary))',
-                    borderRadius: '12px',
-                    padding: '12px',
-                    boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)',
-                  }}
-                  labelStyle={{
-                    color: 'hsl(var(--foreground))',
-                    fontWeight: 600,
-                    marginBottom: '4px'
-                  }}
-                  cursor={{ stroke: 'hsl(var(--primary))', strokeWidth: 1, strokeDasharray: '5 5' }}
-                />
-                <Line
-                  type="monotone"
-                  dataKey="weight"
-                  stroke="url(#lineGradient)"
-                  strokeWidth={3}
-                  dot={{
-                    fill: 'hsl(var(--primary))',
-                    strokeWidth: 2,
-                    r: 5,
-                    stroke: 'hsl(var(--card))'
-                  }}
-                  activeDot={{
-                    r: 8,
-                    fill: 'hsl(var(--secondary))',
-                    stroke: 'hsl(var(--card))',
-                    strokeWidth: 3
-                  }}
-                />
-              </LineChart>
-            </ResponsiveContainer>
-          </div>
+        <CardContent className="space-y-3">
+          {isLoading && <p className="text-sm text-muted-foreground">Loading vitals...</p>}
+          {error && <p className="text-sm text-destructive">Failed to load vitals.</p>}
+          {!isLoading && !error && vitals.length === 0 && (
+            <p className="text-sm text-muted-foreground">No vitals found.</p>
+          )}
+          {!isLoading && vitals.length > 0 && (
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {vitals.slice(0, 12).map((v: any, idx: number) => (
+                <div key={v.id || idx} className="rounded-lg border bg-card p-4 shadow-sm">
+                  <div className="flex items-center justify-between">
+                    <p className="text-sm font-semibold capitalize">
+                      {v.type || v.vital_type || v.name || 'Recorded'}
+                    </p>
+                    {v.status && (
+                      <span className="text-xs text-muted-foreground uppercase tracking-wide">
+                        {v.status}
+                      </span>
+                    )}
+                  </div>
+                  <div className="mt-2 flex items-baseline gap-2">
+                    <span className="text-3xl font-bold">
+                      {v.value ?? v.reading ?? v.measure ?? v.result ?? '—'}
+                    </span>
+                    {v.unit && <span className="text-sm text-muted-foreground">{v.unit}</span>}
+                  </div>
+                  <div className="mt-2 text-xs text-muted-foreground flex justify-between">
+                    <span>{v.normalRange || v.normal_range || ''}</span>
+                    <span>
+                      {formatDate(
+                        v.recorded_at || v.recordedAt || v.log_date || v.date || v.created_at || ''
+                      )}
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
         </CardContent>
       </Card>
     </div>

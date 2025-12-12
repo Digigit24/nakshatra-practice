@@ -25,6 +25,15 @@ export const useHabits = () => {
       return (payload as any).habits.results;
     }
 
+    // nested data.data pattern
+    if ((payload as any).data && Array.isArray((payload as any).data.data)) {
+      return (payload as any).data.data;
+    }
+
+    if ((payload as any).habits && Array.isArray((payload as any).habits.data)) {
+      return (payload as any).habits.data;
+    }
+
     // common candidates in DRF/paginated responses
     const candidates = [
       (payload as any).data,

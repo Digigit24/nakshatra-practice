@@ -17,6 +17,11 @@ import PatientNutrition from "@/pages/patient/Nutrition";
 import PatientFitness from "@/pages/patient/Fitness";
 import PatientHabits from "@/pages/patient/Habits";
 import PatientMeditation from "@/pages/patient/Meditation";
+import PatientConfig from "@/pages/patient/Config";
+import PatientWorkouts from "@/pages/patient/Workouts";
+import PatientHealth from "@/pages/patient/Health";
+import PatientMeals from "@/pages/patient/Meals";
+import PatientCalories from "@/pages/patient/Calories";
 import PatientResources from "@/pages/patient/Resources";
 import PatientCommunity from "@/pages/patient/Community";
 import PatientProfile from "@/pages/patient/Profile";
@@ -67,9 +72,19 @@ function AuthenticatedRouter() {
           <PatientNutrition />
         </ProtectedRoute>
       </Route>
+      <Route path="/dashboard/config">
+        <ProtectedRoute>
+          <PatientConfig />
+        </ProtectedRoute>
+      </Route>
       <Route path="/dashboard/fitness">
         <ProtectedRoute>
           <PatientFitness />
+        </ProtectedRoute>
+      </Route>
+      <Route path="/dashboard/workouts">
+        <ProtectedRoute>
+          <PatientWorkouts />
         </ProtectedRoute>
       </Route>
       <Route path="/dashboard/habits">
@@ -80,6 +95,21 @@ function AuthenticatedRouter() {
       <Route path="/dashboard/meditation">
         <ProtectedRoute>
           <PatientMeditation />
+        </ProtectedRoute>
+      </Route>
+      <Route path="/dashboard/health">
+        <ProtectedRoute>
+          <PatientHealth />
+        </ProtectedRoute>
+      </Route>
+      <Route path="/dashboard/meals">
+        <ProtectedRoute>
+          <PatientMeals />
+        </ProtectedRoute>
+      </Route>
+      <Route path="/dashboard/calories">
+        <ProtectedRoute>
+          <PatientCalories />
         </ProtectedRoute>
       </Route>
       <Route path="/dashboard/resources">
