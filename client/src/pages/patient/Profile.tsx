@@ -22,9 +22,7 @@ export default function PatientProfile() {
     return (
       (profile as any)?.full_name ||
       (profile as any)?.fullName ||
-      user?.full_name ||
-      (user as any)?.fullName ||
-      user?.username ||
+      user?.fullName ||
       mockPatient.fullName
     );
   }, [profile, user]);
@@ -37,7 +35,7 @@ export default function PatientProfile() {
   const initials = displayName
     .split(' ')
     .filter(Boolean)
-    .map((n) => n[0])
+    .map((n: string) => n[0])
     .join('')
     .slice(0, 2)
     .toUpperCase();

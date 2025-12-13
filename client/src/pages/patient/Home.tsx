@@ -67,9 +67,7 @@ export default function PatientHome() {
     const name =
       (profile as any)?.full_name ||
       (profile as any)?.fullName ||
-      user?.full_name ||
-      (user as any)?.fullName ||
-      user?.username ||
+      user?.fullName ||
       mockPatient.fullName ||
       'there';
     return name.trim();

@@ -119,7 +119,6 @@ export function AppSidebar() {
   };
 
   const displayName =
-    user?.full_name ||
     user?.fullName ||
     (patientProfile as any)?.full_name ||
     (patientProfile as any)?.fullName ||
@@ -131,7 +130,7 @@ export function AppSidebar() {
   const initials = displayName
     .split(' ')
     .filter(Boolean)
-    .map((n) => n[0])
+    .map((n: string) => n[0])
     .join('')
     .slice(0, 2)
     .toUpperCase();
